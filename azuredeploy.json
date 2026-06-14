@@ -1,0 +1,43 @@
+### File 2: `azuredeploy.json`
+*Create a file named `azuredeploy.json` in your repository. This tells employers you can define network architectures via code.*
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "westus2",
+      "metadata": { "description": "Target deployment region for cloud infrastructure resources." }
+    }
+  },
+  "variables": {
+    "azureVNetName": "Azure-VNet-1",
+    "azureVNetPrefix": "10.0.0.0/16",
+    "azureGatewaySubnetPrefix": "10.0.255.0/27"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('azureVNetName')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[variables('azureVNetPrefix')]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "GatewaySubnet",
+            "properties": {
+              "addressPrefix": "[variables('azureGatewaySubnetPrefix')]"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
