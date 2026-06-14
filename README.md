@@ -1,6 +1,8 @@
 \# Azure-to-OnPrem-S2S-VPN: Enterprise Hybrid Cloud Infrastructure
 
-!\[Network Topology](images/0-network-topology-used-in-exercise.png)
+<p align="center">
+  <img src="images/0-network-topology-used-in-exercise.png" alt="Topology" width="800">
+</p>
 
 
 
@@ -188,9 +190,11 @@ Secure IPsec/IKEv2 Tunnel
 
 \### Connectivity Test Results
 
-!\[Ping Validation](images/9.jpeg)
+Ping Validation
 
-
+<p align="center">
+  <img src="images/9.jpeg" alt="Ping Validation" width="800">
+</p>
 
 To validate the integrity of the cryptographic pathing, end-to-end routing validation was verified directly inside the isolated virtual machine command planes.
 
